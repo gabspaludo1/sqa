@@ -77,14 +77,31 @@ export default function PostCard({
         {post.body}
       </p>
 
+      {}
       <div
         style={{
           display: "flex",
-          justifyContent: "flex-end",
+          justifyContent: "space-between",
           alignItems: "center",
           marginTop: "1rem",
         }}
       >
+        {}
+        <div
+          style={{
+            display: "flex",
+            gap: "1rem",
+            color: "var(--foreground)",
+            opacity: 0.8,
+            fontSize: "1rem",
+            fontWeight: "500",
+          }}
+        >
+          <span>👍 {post.reactions?.likes || 0}</span>
+          <span>👎 {post.reactions?.dislikes || 0}</span>
+        </div>
+
+        {}
         <button
           onClick={handleLike}
           disabled={isLoading}
